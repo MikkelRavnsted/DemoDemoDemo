@@ -1,0 +1,19 @@
+// Template: Model file for a new API resource
+// Replace {{Resource}} with PascalCase name and {{resource}} with camelCase name
+
+import { z } from "zod";
+
+export const Create{{Resource}}Schema = z.object({
+  // Define required and optional fields here
+  // name: z.string().min(1).max(200),
+  // description: z.string().max(2000).optional(),
+});
+
+export const Update{{Resource}}Schema = Create{{Resource}}Schema.partial();
+
+export interface {{Resource}} {
+  id: string;
+  // Add fields matching the schema above
+  createdAt: string;
+  updatedAt: string;
+}

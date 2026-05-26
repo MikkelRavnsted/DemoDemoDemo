@@ -1,0 +1,24 @@
+// Template: Test file for a new API resource
+// Replace {{Resource}} with PascalCase, {{resources}} with plural
+
+import { describe, it, expect, beforeAll } from "vitest";
+import { initDb, getDb } from "../src/db/connection";
+
+describe("{{Resource}}s", () => {
+  beforeAll(() => {
+    process.env.DB_PATH = ":memory:";
+    initDb();
+  });
+
+  it("should create a {{resource}} in the database", () => {
+    const db = getDb();
+    // INSERT test data and verify
+    expect(true).toBe(true); // Replace with real assertions
+  });
+
+  it("should list all {{resources}}", () => {
+    const db = getDb();
+    const items = db.prepare("SELECT * FROM {{resources}}").all();
+    expect(Array.isArray(items)).toBe(true);
+  });
+});

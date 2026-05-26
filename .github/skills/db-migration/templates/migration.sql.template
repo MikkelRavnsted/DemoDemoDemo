@@ -1,0 +1,30 @@
+-- Migration: {{NNN}}_{{description}}.sql
+-- Created: {{date}}
+-- Description: {{full_description}}
+
+-- =============================================================================
+-- UP: Apply this migration
+-- =============================================================================
+
+-- Example: Create a new table
+-- CREATE TABLE IF NOT EXISTS {{table_name}} (
+--   id TEXT PRIMARY KEY,
+--   ... columns ...,
+--   created_at TEXT NOT NULL DEFAULT (datetime('now')),
+--   updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+-- );
+
+-- Example: Add an index
+-- CREATE INDEX IF NOT EXISTS idx_{{table}}_{{column}} ON {{table}}({{column}});
+
+-- Example: Add a column (SQLite does not support IF NOT EXISTS for ALTER TABLE)
+-- ALTER TABLE {{table}} ADD COLUMN {{column}} TEXT;
+
+-- =============================================================================
+-- NOTES
+-- =============================================================================
+-- SQLite limitations:
+--   - Cannot DROP COLUMN (before SQLite 3.35.0)
+--   - Cannot ALTER COLUMN type
+--   - Cannot add NOT NULL column without a default value
+--   - Use CREATE TABLE ... AS SELECT to restructure tables

@@ -1,0 +1,62 @@
+// Template: Route handler for a new API resource
+// Replace {{Resource}} with PascalCase, {{resource}} with camelCase, {{resources}} with plural
+
+import { Router } from "express";
+import { v4 as uuidv4 } from "uuid";
+import { getDb } from "../db/connection.js";
+import { Create{{Resource}}Schema, Update{{Resource}}Schema } from "../models/{{resource}}.js";
+
+export const {{resource}}Router = Router();
+
+// GET /api/{{resources}} - List all
+{{resource}}Router.get("/", (_req, res) => {
+  const db = getDb();
+  const items = db.prepare("SELECT * FROM {{resources}} ORDER BY created_at DESC").all();
+  res.json(items);
+});
+
+// GET /api/{{resources}}/:id - Get by ID
+{{resource}}Router.get("/:id", (req, res) => {
+  const db = getDb();
+  const item = db.prepare("SELECT * FROM {{resources}} WHERE id = ?").get(req.params.id);
+  if (!item) {
+    res.status(404).json({ error: "{{Resource}} not found" });
+    return;
+  }
+  res.json(item);
+});
+
+// POST /api/{{resources}} - Create
+{{resource}}Router.post("/", (req, res) => {
+  const result = Create{{Resource}}Schema.safeParse(req.body);
+  if (!result.success) {
+    res.status(400).json({ error: "Validation failed", details: result.error.issues });
+    return;
+  }
+  const db = getDb();
+  const id = uuidv4();
+  // INSERT and return created resource
+  res.status(201).json({ id });
+});
+
+// PATCH /api/{{resources}}/:id - Update
+{{resource}}Router.patch("/:id", (req, res) => {
+  const result = Update{{Resource}}Schema.safeParse(req.body);
+  if (!result.success) {
+    res.status(400).json({ error: "Validation failed", details: result.error.issues });
+    return;
+  }
+  // Update and return updated resource
+  res.json({});
+});
+
+// DELETE /api/{{resources}}/:id - Delete
+{{resource}}Router.delete("/:id", (req, res) => {
+  const db = getDb();
+  const result = db.prepare("DELETE FROM {{resources}} WHERE id = ?").run(req.params.id);
+  if (result.changes === 0) {
+    res.status(404).json({ error: "{{Resource}} not found" });
+    return;
+  }
+  res.status(204).send();
+});
